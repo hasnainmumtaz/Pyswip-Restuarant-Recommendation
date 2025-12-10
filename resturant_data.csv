@@ -1,0 +1,13 @@
+Restaurant Name,Max Budget (ARS thousands),Max Walking Distance (min),Dietary Type,Meal Type,Seating Availability,Cuisine,Healthy Food,Minimum Rating
+Don Julio,25-30,12,normal,dinner,can sit,Mediterranean,no,4.7
+Hierbabuena,10-15,8,vegan,lunch,can sit,Western,yes,4.5
+El Banco Rojo,5-10,5,normal,dinner,take away only,Western,no,4.2
+Sacro,15-20,15,vegetarian,dinner,can sit,Mediterranean,yes,4.6
+Al Rayan,5-10,10,halal,lunch,can sit,Middle-Eastern,no,4.3
+Chinatown Bao,0-5,6,normal,snacks,take away only,Asian,no,4.1
+Green Eat Microcentro,0-5,3,vegetarian,breakfast,can sit,Western,yes,4.0
+Koi Dumplings,5-10,7,normal,lunch,can sit,Asian,no,4.4
+Mezze Bar,10-15,9,vegan,lunch,can sit,Middle-Eastern,yes,4.5
+Tandoor BA,15-20,14,halal,dinner,can sit,South Asian,no,4.4
+La Panera Rosa,5-10,5,normal,breakfast,can sit,Western,no,4.2
+Mudrá,10-15,10,vegan,dinner,can sit,Asian,yes,4.3
