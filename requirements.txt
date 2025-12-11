@@ -1,0 +1,33 @@
+# Restaurant Recommendation System - Python Dependencies
+# Install with: pip install -r requirements.txt
+
+# Core Web Framework
+Flask==3.0.0
+
+# Prolog Integration
+pyswip==0.2.10
+
+# Data Processing
+pandas==2.1.4
+numpy==1.26.2
+
+# Web Scraping and HTML Parsing
+requests==2.31.0
+beautifulsoup4==4.12.2
+
+# Additional Dependencies (pulled in by above packages)
+Werkzeug==3.0.1
+Jinja2==3.1.2
+MarkupSafe==2.1.3
+itsdangerous==2.1.2
+click==8.1.7
+blinker==1.7.0
+soupsieve==2.5
+urllib3==2.1.0
+charset-normalizer==3.3.2
+idna==3.6
+certifi==2023.11.17
+python-dateutil==2.8.2
+pytz==2023.3.post1
+six==1.16.0
+

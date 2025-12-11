@@ -1,0 +1,31 @@
+Restaurant Name,Max Budget (ARS thousands),Max Walking Distance (min),Dietary Type,Meal Type,Seating Availability,Cuisine,Healthy Food,Minimum Rating,Source
+Mr. Ho,25-30,2,normal,dinner,can sit,Asian,yes,4.7,https://maps.app.goo.gl/DbANfAecBi4mJ3uw8
+Saigon Noodle Bar,25-30,4,normal,lunch,can sit,Asian,no,4.5,https://maps.app.goo.gl/URaYDHVdKzjq1VUX7
+Huacho,25-30,3,normal,dinner,can sit,Western,no,4.7,https://maps.app.goo.gl/d4EPfXZPYAfN6RuM9
+Un Toque Perfecto,0-5,2,vegetarian,lunch,take away only,Asian,yes,4.9,https://maps.app.goo.gl/zeWytVU1guk3P9z3A
+La Torre De Retiro,5-10,12,normal,dinner,can sit,Western,no,4.2,https://maps.app.goo.gl/qHCCTymUjifA47dY7
+Shami Shawarma,10-15,23,halal,lunch,can sit,Mediterranean,no,4.2,https://maps.app.goo.gl/Ti8sHmgkeBcdGUCz5
+Master Wich,10-15,2,normal,snacks,take away only,Western,no,4.6,https://maps.app.goo.gl/dCd4JFoBscQUFrYS9
+Mont Take Away,5-10,240,normal,breakfast,take away only,Western,no,4.7,https://maps.app.goo.gl/uDM5Gcdo3GmETe5A7
+Vegetariana,10-15,39,vegetarian,lunch,can sit,Western,yes,4.9,https://maps.app.goo.gl/ce85FZabdJcAaZKHA
+El Club de la Ensalada,0-5,4,vegan,breakfast,can sit,Western,yes,4.6,https://maps.app.goo.gl/fiKEHT3poAUPjRnK8
+Delhi Mahal,25-30,8,halal,lunch,can sit,South Asian,no,4.3,https://maps.app.goo.gl/shoWaS9gxjkwEmQW8
+La Cocina de Amira,10-15,21,halal,lunch,can sit,Middle Eastern,no,4.8,https://maps.app.goo.gl/S2rUzkAj3x7aBM5h7
+Don Shawarma,10-15,14,halal,lunch,can sit,Middle Eastern,no,4.7,https://maps.app.goo.gl/diPbCFnor3edeovJ7
+Food Stop,5-10,33,normal,lunch,can sit,Western,no,4.4,https://maps.app.goo.gl/n3eWsbwZCUqLQvUJ8
+ITINI ,15-20,9,vegan,lunch,can sit,Asian,yes,4.8,https://maps.app.goo.gl/xQTSzCrr3Swi1ik56
+Nature,0-5,21,vegetarian,breakfast,can sit,Western,yes,5,https://maps.app.goo.gl/voXPBykMDS1C74v5A
+Menta & Limon,10-15,20,vegan,lunch,can sit,Western,yes,4.3,https://maps.app.goo.gl/CmkfdPrw9MjzLPzg7
+Mumbai Mahal,25-30,7,normal,dinner,can sit,South Asian,no,4.1,https://maps.app.goo.gl/RU5JJZ2yGBs56ojy9
+Green Curry,10-15,15,normal,lunch,can sit,South Asian,yes,4.3,https://maps.app.goo.gl/Z6HSHbMbgqMA9ZYr7
+Doro Italian Bar,25-30,22,normal,dinner,can sit,Mediterranean,no,4.7,https://maps.app.goo.gl/jLESXjEvqbu7NoJA7
+Llama y Camello,10-15,16,normal,lunch,can sit,Western,no,4.9,https://maps.app.goo.gl/2KfwxW2MczWiTrar9
+CORE,10-15,4,normal,lunch,can sit,Mediterranean,no,4.5,https://maps.app.goo.gl/f4T9gX3HBovi8STy9
+Empaluna,0-5,2,normal,snacks,take away only,Western,no,4.2,https://maps.app.goo.gl/DKyXFvJjEDG8zNXGA
+Sabores Express,5-10,10,normal,snacks,take away only,Western,no,4.6,https://maps.app.goo.gl/oHxRU6MgWu2K5iT18
+Rapanui,5-10,5,normal,snacks,can sit,Mediterranean,no,4.6,https://maps.app.goo.gl/mVDwJvhuqsovxC2DA
+Cadore,10-15,25,normal,snacks,take away only,Mediterranean,no,4.6,https://maps.app.goo.gl/njdvVx9toQgQR4tC9
+Broccolino,25-30,3,vegetarian,dinner,can sit,Mediterranean,yes,4.4,https://maps.app.goo.gl/NYSFEUs6uLASEiu47
+Craft Vegan Bakery,10-15,8,vegan,snacks,can sit,Western,no,4.7,https://maps.app.goo.gl/jdufN45suQ6ptjr98
+Shawarma Dubai,15-20,9,halal,dinner,can sit,Middle Eastern,no,4.3,https://maps.app.goo.gl/KcJQCYTrz6kFyHXw8
+Veggie Club,5-10,28,vegetarian,lunch,take away only,Western,yes,4.8,https://maps.app.goo.gl/2pySiUv4CoCddEFL7

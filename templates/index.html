@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restaurant Finder - Discover Your Perfect Dining Spot</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 min-h-screen">
+    <div class="flex h-screen overflow-hidden">
+        <!-- Sidebar -->
+        <div id="sidebar" class="w-80 bg-white border-r border-slate-200 flex flex-col hidden md:flex">
+            <div class="p-6 border-b border-slate-200">
+                <div class="flex items-center gap-3 mb-2">
+                    <div class="w-10 h-10 bg-gradient-to-br from-orange-500 to-red-500 rounded-lg flex items-center justify-center">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold text-slate-900">Restaurant Finder</h1>
+                        <p class="text-xs text-slate-500">Smart Recommendations</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="flex-1 overflow-y-auto p-4">
+                <!-- Last Search -->
+                <div id="last-search-section" class="mb-6 hidden">
+                    <h3 class="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-3">Last Search</h3>
+                    <div id="last-search-card" class="bg-slate-50 border border-slate-200 rounded-lg p-3 mb-3">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-sm font-medium text-slate-900" id="last-search-count">0 restaurants</span>
+                            <button id="save-search-btn" class="text-xs text-slate-600 hover:text-slate-900 transition-colors">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <p class="text-xs text-slate-600" id="last-search-time"></p>
+                    </div>
+                </div>
+                
+                <!-- Saved Searches -->
+                <div>
+                    <div class="flex items-center justify-between mb-3">
+                        <h3 class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Saved Searches</h3>
+                    </div>
+                    <div id="saved-searches-list" class="space-y-2">
+                        <p class="text-sm text-slate-400 text-center py-4">No saved searches yet</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Sidebar Toggle -->
+        <button id="sidebar-toggle" class="md:hidden fixed top-4 left-4 z-50 bg-white border border-slate-200 rounded-lg p-2 shadow-sm">
+            <svg class="w-5 h-5 text-slate-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+            </svg>
+        </button>
+        
+        <!-- Main Content -->
+        <div class="flex-1 overflow-y-auto">
+            <div class="max-w-3xl mx-auto p-6 md:p-10">
+                <!-- Header -->
+                <div class="mb-8 text-center">
+                    <div class="inline-flex items-center gap-3 mb-3">
+                        <div class="w-12 h-12 bg-gradient-to-br from-orange-500 to-red-500 rounded-xl flex items-center justify-center shadow-lg">
+                            <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <h1 class="text-3xl font-bold text-slate-900">Restaurant Finder</h1>
+                            <p class="text-sm text-slate-600">Discover your perfect dining spot</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question Section -->
+                <div id="question-section">
+                    <div class="bg-white rounded-lg border border-slate-200 shadow-sm p-6 mb-6">
+                        <h2 id="question-text" class="text-xl font-semibold text-slate-900 mb-4">Loading...</h2>
+                        <div class="bg-gradient-to-r from-blue-50 to-indigo-50 border border-blue-200 rounded-lg p-4 mb-4">
+                            <p id="restaurant-count" class="text-sm text-blue-700 font-medium text-center">
+                                Calculating matches...
+                            </p>
+                        </div>
+                        <div id="options-container" class="space-y-2"></div>
+                    </div>
+                    
+                    <div class="flex gap-2">
+                        <button id="continue-btn" disabled 
+                            class="flex-1 bg-gradient-to-r from-orange-500 to-red-500 text-white py-3 px-6 rounded-lg text-sm font-semibold hover:from-orange-600 hover:to-red-600 disabled:from-slate-300 disabled:to-slate-400 disabled:cursor-not-allowed transition-all shadow-md">
+                            Continue
+                        </button>
+                        <button id="reset-btn" 
+                            class="bg-white border border-slate-300 text-slate-700 py-3 px-6 rounded-lg text-sm font-medium hover:bg-slate-50 transition-colors">
+                            Reset
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Results Section -->
+                <div id="results-section" class="hidden">
+                    <div class="bg-white rounded-lg border border-slate-200 shadow-sm p-6 mb-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <div>
+                                <h2 class="text-xl font-semibold text-slate-900 mb-1">Recommended Restaurants</h2>
+                                <p class="text-sm text-slate-600">Found <span id="results-count">0</span> perfect matches</p>
+                            </div>
+                            <button id="save-current-search-btn" class="flex items-center gap-2 text-sm text-slate-600 hover:text-slate-900 transition-colors">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"></path>
+                                </svg>
+                                Save Search
+                            </button>
+                        </div>
+                        
+                        <div id="restaurant-list" class="space-y-4"></div>
+                    </div>
+                    
+                    <button id="start-over-btn" 
+                        class="w-full bg-gradient-to-r from-orange-500 to-red-500 text-white py-3 px-6 rounded-lg text-sm font-semibold hover:from-orange-600 hover:to-red-600 transition-all shadow-md">
+                        Start New Search
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Save Search Modal -->
+    <div id="save-modal" class="hidden fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-lg shadow-xl max-w-md w-full p-6">
+            <h3 class="text-lg font-semibold text-slate-900 mb-4">Save Search</h3>
+            <input type="text" id="search-name-input" placeholder="Enter a name for this search..." 
+                class="w-full border border-slate-300 rounded-lg px-4 py-2 mb-4 focus:outline-none focus:ring-2 focus:ring-orange-500">
+            <div class="flex gap-2">
+                <button id="save-modal-confirm" 
+                    class="flex-1 bg-gradient-to-r from-orange-500 to-red-500 text-white py-2 px-4 rounded-lg text-sm font-semibold hover:from-orange-600 hover:to-red-600 transition-all">
+                    Save
+                </button>
+                <button id="save-modal-cancel" 
+                    class="bg-white border border-slate-300 text-slate-700 py-2 px-4 rounded-lg text-sm font-medium hover:bg-slate-50 transition-colors">
+                    Cancel
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mobile Sidebar Overlay -->
+    <div id="mobile-sidebar" class="md:hidden fixed inset-0 bg-black bg-opacity-50 z-40 hidden">
+        <div class="w-80 bg-white h-full shadow-xl">
+            <div class="p-6 border-b border-slate-200">
+                <div class="flex items-center justify-between mb-4">
+                    <h2 class="text-lg font-bold text-slate-900">Menu</h2>
+                    <button id="mobile-sidebar-close" class="text-slate-500 hover:text-slate-900">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                    </button>
+                </div>
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-gradient-to-br from-orange-500 to-red-500 rounded-lg flex items-center justify-center">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold text-slate-900">Restaurant Finder</h1>
+                        <p class="text-xs text-slate-500">Smart Recommendations</p>
+                    </div>
+                </div>
+            </div>
+            <div class="p-4 overflow-y-auto h-[calc(100vh-140px)]">
+                <div id="mobile-last-search-section" class="mb-6 hidden">
+                    <h3 class="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-3">Last Search</h3>
+                    <div id="mobile-last-search-card" class="bg-slate-50 border border-slate-200 rounded-lg p-3 mb-3">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-sm font-medium text-slate-900" id="mobile-last-search-count">0 restaurants</span>
+                            <button class="mobile-save-search-btn text-xs text-slate-600 hover:text-slate-900 transition-colors">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <p class="text-xs text-slate-600" id="mobile-last-search-time"></p>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-3">Saved Searches</h3>
+                    <div id="mobile-saved-searches-list" class="space-y-2">
+                        <p class="text-sm text-slate-400 text-center py-4">No saved searches yet</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentAttribute = null;
+        let selectedValue = null;
+        let lastSearch = null;
+
+        // Initialize on page load
+        window.addEventListener('DOMContentLoaded', () => {
+            startSession();
+            loadSavedSearches();
+            
+            // Sidebar toggle
+            document.getElementById('sidebar-toggle')?.addEventListener('click', () => {
+                document.getElementById('mobile-sidebar').classList.toggle('hidden');
+            });
+            
+            document.getElementById('mobile-sidebar-close')?.addEventListener('click', () => {
+                document.getElementById('mobile-sidebar').classList.add('hidden');
+            });
+        });
+
+        async function startSession() {
+            try {
+                const response = await fetch('/api/start', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    }
+                });
+                const data = await response.json();
+                handleResponse(data);
+            } catch (error) {
+                console.error('Error starting session:', error);
+                document.getElementById('question-text').textContent = 'Error loading. Please refresh the page.';
+            }
+        }
+
+        async function submitAnswer() {
+            if (!selectedValue || !currentAttribute) return;
+
+            try {
+                const response = await fetch('/api/answer', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        attribute: currentAttribute,
+                        value: selectedValue
+                    })
+                });
+                const data = await response.json();
+                handleResponse(data);
+            } catch (error) {
+                console.error('Error submitting answer:', error);
+            }
+        }
+
+        function handleResponse(data) {
+            if (data.completed) {
+                lastSearch = data.last_search;
+                showResults(data.restaurants);
+                updateLastSearch(data.last_search);
+            } else {
+                showQuestion(data);
+            }
+        }
+
+        function showQuestion(data) {
+            document.getElementById('question-section').classList.remove('hidden');
+            document.getElementById('results-section').classList.add('hidden');
+
+            currentAttribute = data.attribute;
+            document.getElementById('question-text').textContent = data.question;
+            document.getElementById('restaurant-count').textContent = 
+                `${data.restaurant_count} restaurants match your preferences so far`;
+
+            const optionsContainer = document.getElementById('options-container');
+            optionsContainer.innerHTML = '';
+
+            data.options.forEach((option) => {
+                const btn = document.createElement('button');
+                btn.className = 'w-full text-left bg-white border border-slate-200 rounded-lg p-3 hover:bg-slate-50 hover:border-slate-300 transition-colors option-btn';
+                btn.innerHTML = `
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm text-slate-700">${option}</span>
+                        <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                        </svg>
+                    </div>
+                `;
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.option-btn').forEach(b => {
+                        b.classList.remove('bg-slate-100', 'border-slate-900');
+                        b.querySelector('span').classList.remove('font-medium');
+                    });
+                    btn.classList.add('bg-slate-100', 'border-slate-900');
+                    btn.querySelector('span').classList.add('font-medium');
+                    selectedValue = option;
+                    document.getElementById('continue-btn').disabled = false;
+                });
+                optionsContainer.appendChild(btn);
+            });
+
+            selectedValue = null;
+            document.getElementById('continue-btn').disabled = true;
+        }
+
+        function showResults(restaurants) {
+            document.getElementById('question-section').classList.add('hidden');
+            document.getElementById('results-section').classList.remove('hidden');
+            document.getElementById('results-count').textContent = restaurants.length;
+
+            const restaurantList = document.getElementById('restaurant-list');
+            restaurantList.innerHTML = '';
+
+            if (restaurants.length === 0) {
+                const noResults = document.createElement('div');
+                noResults.className = 'bg-slate-50 border border-slate-200 rounded-lg p-6 text-center';
+                noResults.innerHTML = `
+                    <p class="text-sm font-medium text-slate-900 mb-1">No restaurants found</p>
+                    <p class="text-sm text-slate-600">Try adjusting your preferences</p>
+                `;
+                restaurantList.appendChild(noResults);
+            } else {
+                restaurants.forEach((restaurant) => {
+                    const card = document.createElement('div');
+                    card.className = 'bg-white border border-slate-200 rounded-lg p-4 hover:border-slate-300 transition-colors';
+                    
+                    let detailsHtml = '';
+                    if (restaurant.budget) {
+                        detailsHtml = `
+                            <div class="grid grid-cols-2 md:grid-cols-3 gap-2 mt-3 text-xs text-slate-600">
+                                <div class="flex items-center">
+                                    <span class="font-medium mr-1">Budget:</span>
+                                    <span>${restaurant.budget}</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <span class="font-medium mr-1">Distance:</span>
+                                    <span>${restaurant.walking_distance} min</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <span class="font-medium mr-1">Rating:</span>
+                                    <span>${restaurant.rating}</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <span class="font-medium mr-1">Dietary:</span>
+                                    <span>${restaurant.dietary}</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <span class="font-medium mr-1">Meal:</span>
+                                    <span>${restaurant.meal_type}</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <span class="font-medium mr-1">Cuisine:</span>
+                                    <span>${restaurant.cuisine}</span>
+                                </div>
+                            </div>
+                        `;
+                    }
+                    
+                    card.innerHTML = `
+                        <div class="mb-2">
+                            <h3 class="text-base font-medium text-slate-900">${restaurant.name}</h3>
+                        </div>
+                        ${restaurant.image ? `
+                            <div class="mb-3">
+                                <img src="${restaurant.image}" 
+                                     alt="${restaurant.name}" 
+                                     class="w-full h-48 object-cover rounded-lg border border-slate-200"
+                                     loading="lazy"
+                                     onerror="this.style.display='none'">
+                            </div>
+                        ` : ''}
+                        ${detailsHtml}
+                        ${restaurant.source ? `
+                            <div class="mt-4 pt-4 border-t border-slate-200">
+                                <a href="${restaurant.source}" target="_blank" rel="noopener noreferrer"
+                                    class="inline-flex items-center justify-center w-full bg-white border border-slate-300 text-slate-700 py-2 px-4 rounded-lg text-sm font-medium hover:bg-slate-50 transition-colors">
+                                    <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+                                    </svg>
+                                    View on Google Maps
+                                </a>
+                            </div>
+                        ` : ''}
+                    `;
+                    restaurantList.appendChild(card);
+                });
+            }
+        }
+
+        function updateLastSearch(search) {
+            if (!search) return;
+            
+            const count = search.count || 0;
+            const time = new Date(search.timestamp).toLocaleString();
+            
+            // Desktop
+            document.getElementById('last-search-count').textContent = `${count} restaurant${count !== 1 ? 's' : ''}`;
+            document.getElementById('last-search-time').textContent = time;
+            document.getElementById('last-search-section').classList.remove('hidden');
+            
+            // Mobile
+            document.getElementById('mobile-last-search-count').textContent = `${count} restaurant${count !== 1 ? 's' : ''}`;
+            document.getElementById('mobile-last-search-time').textContent = time;
+            document.getElementById('mobile-last-search-section').classList.remove('hidden');
+        }
+
+        async function loadSavedSearches() {
+            try {
+                const response = await fetch('/api/saved-searches');
+                const data = await response.json();
+                renderSavedSearches(data.saved_searches);
+            } catch (error) {
+                console.error('Error loading saved searches:', error);
+            }
+        }
+
+        function renderSavedSearches(searches) {
+            const desktopList = document.getElementById('saved-searches-list');
+            const mobileList = document.getElementById('mobile-saved-searches-list');
+            
+            if (searches.length === 0) {
+                desktopList.innerHTML = '<p class="text-sm text-slate-400 text-center py-4">No saved searches yet</p>';
+                mobileList.innerHTML = '<p class="text-sm text-slate-400 text-center py-4">No saved searches yet</p>';
+                return;
+            }
+            
+            desktopList.innerHTML = searches.map(s => `
+                <div class="bg-slate-50 border border-slate-200 rounded-lg p-3 hover:bg-slate-100 transition-colors cursor-pointer saved-search-item" data-id="${s.id}">
+                    <div class="flex items-center justify-between">
+                        <div class="flex-1 min-w-0">
+                            <p class="text-sm font-medium text-slate-900 truncate">${s.name}</p>
+                            <p class="text-xs text-slate-500">${s.count} restaurants • ${new Date(s.timestamp).toLocaleDateString()}</p>
+                        </div>
+                        <button class="delete-search-btn ml-2 text-slate-400 hover:text-red-500 transition-colors" data-id="${s.id}">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+            
+            mobileList.innerHTML = desktopList.innerHTML;
+            
+            // Add event listeners
+            document.querySelectorAll('.saved-search-item').forEach(item => {
+                item.addEventListener('click', (e) => {
+                    if (!e.target.closest('.delete-search-btn')) {
+                        loadSavedSearch(item.dataset.id);
+                    }
+                });
+            });
+            
+            document.querySelectorAll('.delete-search-btn').forEach(btn => {
+                btn.addEventListener('click', async (e) => {
+                    e.stopPropagation();
+                    if (confirm('Delete this saved search?')) {
+                        await deleteSavedSearch(btn.dataset.id);
+                    }
+                });
+            });
+        }
+
+        async function loadSavedSearch(searchId) {
+            try {
+                const response = await fetch(`/api/saved-search/${searchId}`);
+                const data = await response.json();
+                showResults(data.saved_search.restaurants);
+                document.getElementById('mobile-sidebar').classList.add('hidden');
+            } catch (error) {
+                console.error('Error loading saved search:', error);
+            }
+        }
+
+        async function deleteSavedSearch(searchId) {
+            try {
+                await fetch(`/api/delete-saved-search/${searchId}`, { method: 'DELETE' });
+                loadSavedSearches();
+            } catch (error) {
+                console.error('Error deleting saved search:', error);
+            }
+        }
+
+        function showSaveModal() {
+            document.getElementById('save-modal').classList.remove('hidden');
+            document.getElementById('search-name-input').value = '';
+            document.getElementById('search-name-input').focus();
+        }
+
+        function hideSaveModal() {
+            document.getElementById('save-modal').classList.add('hidden');
+        }
+
+        async function saveCurrentSearch() {
+            const name = document.getElementById('search-name-input').value.trim();
+            if (!name) {
+                alert('Please enter a name for this search');
+                return;
+            }
+            
+            try {
+                const response = await fetch('/api/save-search', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ name })
+                });
+                
+                if (response.ok) {
+                    hideSaveModal();
+                    loadSavedSearches();
+                } else {
+                    alert('Error saving search');
+                }
+            } catch (error) {
+                console.error('Error saving search:', error);
+                alert('Error saving search');
+            }
+        }
+
+        // Event listeners
+        document.getElementById('continue-btn').addEventListener('click', submitAnswer);
+        document.getElementById('reset-btn').addEventListener('click', () => {
+            if (confirm('Are you sure you want to reset? All your answers will be lost.')) {
+                startSession();
+            }
+        });
+        document.getElementById('start-over-btn').addEventListener('click', () => {
+            startSession();
+        });
+        document.getElementById('save-search-btn')?.addEventListener('click', showSaveModal);
+        document.getElementById('save-current-search-btn')?.addEventListener('click', showSaveModal);
+        document.querySelectorAll('.mobile-save-search-btn').forEach(btn => {
+            btn.addEventListener('click', showSaveModal);
+        });
+        document.getElementById('save-modal-confirm').addEventListener('click', saveCurrentSearch);
+        document.getElementById('save-modal-cancel').addEventListener('click', hideSaveModal);
+        document.getElementById('save-modal').addEventListener('click', (e) => {
+            if (e.target.id === 'save-modal') hideSaveModal();
+        });
+
+        document.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter' && !document.getElementById('continue-btn').disabled) {
+                submitAnswer();
+            }
+            if (e.key === 'Enter' && !document.getElementById('save-modal').classList.contains('hidden')) {
+                saveCurrentSearch();
+            }
+        });
+    </script>
+</body>
+</html>
